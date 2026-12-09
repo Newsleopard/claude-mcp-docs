@@ -8,7 +8,7 @@ Newsleopard (電子豹) is Taiwan's leading email marketing and SMS automation p
 
 The Newsleopard MCP Server connects your Newsleopard account to Claude, enabling you to manage email campaigns, view reports, analyze performance, and automate email marketing — all using natural language.
 
-**Server URL:** `https://mcp.Newsleopard.com/mcp`
+**Server URL:** `https://mcp.newsleopard.com/mcp`
 
 ---
 
@@ -81,6 +81,8 @@ Once connected, you can ask Claude in natural language. Here are three end-to-en
 
 ## Setup Instructions
 
+> **Authentication:** The Newsleopard MCP Server (`https://mcp.newsleopard.com/mcp`) uses **OAuth 2.1** authorization exclusively. `x-api-key` headers are not accepted on MCP endpoints (`401 Unauthorized`).
+
 ### Claude.ai (Web)
 
 > **Requirement:** Claude Pro, Max, Team, or Enterprise plan
@@ -91,7 +93,7 @@ Once connected, you can ask Claude in natural language. Here are three end-to-en
 4. Enter the URL:
 
    ```text
-   https://mcp.Newsleopard.com/mcp
+   https://mcp.newsleopard.com/mcp
    ```
 
 5. Click **Add** — you will be redirected to the Newsleopard login page
@@ -104,59 +106,58 @@ After connecting:
 - Connectors sync automatically to Claude iOS and Android apps
 - No additional setup needed on mobile devices
 
-> **Note:** Claude.ai uses OAuth authentication only (no API Key).
-
 ### Claude Desktop
 
 > **Requirement:** Claude Pro, Max, Team, or Enterprise plan
 
-#### Option A: Connectors UI (Recommended)
-
-Same as Claude.ai — uses OAuth, no additional software required:
+Uses the same OAuth 2.1 Connectors flow as Claude.ai — no extra local software required:
 
 1. Open Claude Desktop → click your **avatar** → **Settings** → **Connectors**
 2. Click **Add custom connector**
 3. Enter the URL:
 
    ```text
-   https://mcp.Newsleopard.com/mcp
+   https://mcp.newsleopard.com/mcp
    ```
 
-4. Click **Add** — your browser will open for OAuth login
-5. Enter your Newsleopard credentials and authorize
-6. Return to Claude Desktop
+4. Click **Add** — your browser will open for Newsleopard OAuth 2.1 login
+5. Enter your Newsleopard credentials and click **Allow** to authorize
+6. Return to Claude Desktop — the connector shows as **Connected**
 
 Connectors added via the UI sync across Claude.ai and mobile devices.
 
-#### Option B: mcp-remote (API Key)
+### Claude Code (CLI)
 
-For API Key authentication, use the `mcp-remote` bridge. Requires [Node.js](https://nodejs.org/).
+Run the following command in your terminal:
 
-Config file location:
+```bash
+claude mcp add --transport http newsleopard https://mcp.newsleopard.com/mcp
+```
 
-- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+Then run `/mcp` inside Claude Code (or invoke a Newsleopard tool) to open your browser and complete the OAuth 2.1 authorization flow.
 
-Example config:
+### Cursor
+
+1. Open **Settings** → **MCP** → **Add new global MCP server** (or edit `.cursor/mcp.json`)
+2. Configure the remote HTTP MCP server URL (do not set an `x-api-key` header):
 
 ```json
 {
   "mcpServers": {
-    "Newsleopard": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.Newsleopard.com/mcp"]
+    "newsleopard": {
+      "url": "https://mcp.newsleopard.com/mcp"
     }
   }
 }
 ```
 
-Restart Claude Desktop after editing the config.
+3. Cursor will open your browser to sign in to Newsleopard and authorize via OAuth 2.1.
 
 ---
 
 ## Legal & Support
 
-- **Privacy Policy:** <https://mcp.Newsleopard.com/legal/privacy-policy>
-- **Terms of Use:** <https://mcp.Newsleopard.com/legal/terms-of-use>
-- **Support:** <service@Newsleopard.com>
-- **Website:** <https://www.Newsleopard.com>
+- **Privacy Policy:** <https://mcp.newsleopard.com/legal/privacy-policy>
+- **Terms of Use:** <https://mcp.newsleopard.com/legal/terms-of-use>
+- **Support:** <service@newsleopard.com>
+- **Website:** <https://www.newsleopard.com>

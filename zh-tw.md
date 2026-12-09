@@ -31,6 +31,8 @@ MCP（Model Context Protocol）是 Anthropic 推出的開放協定，讓 Claude 
 
 ## 設定方式
 
+> **授權方式說明：** 電子豹 MCP Server（`https://mcp.newsleopard.com/mcp`）採用 **OAuth 2.1** 瀏覽器授權機制，**不接受 `x-api-key` Header**。
+
 ### Claude.ai（網頁版）— 推薦
 
 這是最簡單的連接方式，完全不需要安裝任何軟體。
@@ -41,7 +43,7 @@ MCP（Model Context Protocol）是 Anthropic 推出的開放協定，讓 Claude 
 4. 在 URL 欄位輸入：
 
    ```text
-   https://mcp.newsleopard.com/sse
+   https://mcp.newsleopard.com/mcp
    ```
 
 5. 點擊 **Add** — 會跳轉到電子豹登入頁面
@@ -56,81 +58,48 @@ MCP（Model Context Protocol）是 Anthropic 推出的開放協定，讓 Claude 
 
 ### Claude Desktop（桌面版）
 
-#### 方法一：Connectors UI（推薦）
-
-操作方式與網頁版相同：
+操作方式與網頁版相同，直接透過內建的 OAuth 2.1 Connectors 連接，無須額外安裝其他工具：
 
 1. 開啟 Claude Desktop → 點擊**頭像** → **Settings** → **Connectors**
 2. 點擊 **Add custom connector**
 3. 輸入 URL：
 
    ```text
-   https://mcp.newsleopard.com/sse
+   https://mcp.newsleopard.com/mcp
    ```
 
-4. 點擊 **Add** — 瀏覽器會自動開啟登入頁面
-5. 輸入電子豹帳號密碼並授權
-6. 回到 Claude Desktop 即可使用
+4. 點擊 **Add** — 瀏覽器會自動開啟電子豹 OAuth 2.1 登入頁面
+5. 輸入電子豹帳號密碼並點擊**允許**授權
+6. 回到 Claude Desktop，連接器顯示為 **Connected** 即可使用
 
-透過 Connectors UI 新增的連接器會同步到 Claude.ai 和手機 App。
+透過 Connectors UI 新增的連接器會自動同步到 Claude.ai 和手機 App。
 
-#### 方法二：mcp-remote + API Key（進階）
+### Claude Code（CLI）
 
-如果你偏好使用 API Key 認證，需要先安裝 [Node.js](https://nodejs.org/)。
+在終端機執行以下指令新增遠端 HTTP MCP Server：
 
-設定檔位置：
+```bash
+claude mcp add --transport http newsleopard https://mcp.newsleopard.com/mcp
+```
 
-- **macOS：** `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows：** `%APPDATA%\Claude\claude_desktop_config.json`
+接著在 Claude Code 內輸入 `/mcp`（或首次呼叫工具時），系統會自動開啟瀏覽器進行 OAuth 2.1 登入與授權。
 
-將以下內容加入設定檔：
+### Cursor
+
+1. 開啟 **Settings** → **MCP** → **Add new global MCP server**（或編輯 `.cursor/mcp.json`）
+2. 填入以下遠端 MCP Server 設定（請勿設定 `x-api-key` Header）：
 
 ```json
 {
   "mcpServers": {
     "newsleopard": {
-      "command": "npx",
-      "args": [
-        "mcp-remote@latest",
-        "https://mcp.newsleopard.com/sse",
-        "--header",
-        "x-api-key: ${NEWSLEOPARD_API_KEY}"
-      ],
-      "env": {
-        "NEWSLEOPARD_API_KEY": "你的 API Key"
-      }
+      "url": "https://mcp.newsleopard.com/mcp"
     }
   }
 }
 ```
 
-API Key 取得方式：登入電子豹 → **設定** → **API 設定** → **產生新的 API Key**。
-
-儲存後完全關閉並重新開啟 Claude Desktop，聊天輸入框應該會出現 MCP 伺服器圖示。
-
-### Claude Code（CLI）
-
-在終端機執行以下指令：
-
-```bash
-claude mcp add newsleopard --transport http https://mcp.newsleopard.com/mcp
-```
-
-首次使用時會自動跳出 OAuth 授權流程。
-
-### Cursor
-
-1. 開啟 **Settings** → **MCP** → **New MCP Server**
-2. 填入以下資訊：
-
-```yaml
-Name: NewsLeopard
-URL: https://mcp.newsleopard.com/mcp
-Headers:
-  x-api-key: 你的 API Key
-```
-
-API Key 請從電子豹後台的 **設定** → **API 設定** 取得。
+3. 連線時 Cursor 會自動透過瀏覽器開啟電子豹登入頁面，登入並點擊**允許**即可完成 OAuth 2.1 授權。
 
 ---
 
@@ -226,13 +195,13 @@ Custom Connectors 需要 Claude Pro、Max、Team 或 Enterprise 方案。免費�
 
 ### 連接時出現 401 錯誤
 
-- **Claude.ai / Claude Desktop Connectors**：請確認已完成登入並點擊「允許」授權。
-- **使用 API Key**：請確認 API Key 正確且未過期。可到電子豹後台重新產生。
+- **請確認已完成 OAuth 2.1 授權**：請確認已在瀏覽器登入電子豹帳號並點擊「允許」授權；若授權已過期，請在設定中中斷連接後重新授權。
+- **請勿傳送 `x-api-key` Header**：`https://mcp.newsleopard.com/mcp` 僅接受 OAuth 2.1 授權憑證，不接受後台產生的 `x-api-key`。若舊版設定檔中仍帶有 `x-api-key` Header（或指向舊的 `/sse` 路徑），請移除並改用上方 `https://mcp.newsleopard.com/mcp` 的 OAuth 2.1 連線方式。
 
 ### Claude Desktop 看不到電子豹工具
 
-1. 確認設定檔的 JSON 語法正確
-2. 確認已安裝 Node.js
+1. 確認你的帳號為 Claude Pro、Max、Team 或 Enterprise 方案
+2. 開啟 **Settings** → **Connectors**，確認電子豹連接器狀態顯示為 **Connected**，且對應工具已開啟
 3. 完全關閉 Claude Desktop 後重新開啟
 4. 檢查 log 檔：
    - macOS：`~/Library/Logs/Claude/mcp*.log`
