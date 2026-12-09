@@ -148,7 +148,18 @@ Configure the remote HTTP MCP server URL without any `x-api-key` header (for exa
 }
 ```
 
-> **OAuth 2.1 callback requirement:** Newsleopard's Dynamic Client Registration (`POST /oauth/register`, PKCE `S256`) accepts `https://` and loopback (`http://localhost`, `http://127.0.0.1`) callback URLs, and rejects custom URI schemes such as `cursor://` with `400 invalid_redirect_uri`. If your client version registers a `cursor://` callback URI instead of a local loopback callback, connect through a local loopback bridge (`npx -y mcp-remote https://mcp.newsleopard.com/mcp`, with **no** `x-api-key` header) so OAuth completes via `http://localhost`.
+> **OAuth 2.1 callback requirement:** Newsleopard's Dynamic Client Registration (`POST /oauth/register`, PKCE `S256`) accepts `https://` and loopback (`http://localhost`, `http://127.0.0.1`) callback URLs, and rejects custom URI schemes such as `cursor://` with `400 invalid_redirect_uri`. If your client version registers a `cursor://` callback URI instead of a local loopback callback, replace the `newsleopard` entry above with the following stdio bridge config (requires [Node.js](https://nodejs.org/), with **no** `x-api-key` header) so the client launches `mcp-remote` and completes OAuth 2.1 over `http://localhost`:
+>
+> ```json
+> {
+>   "mcpServers": {
+>     "newsleopard": {
+>       "command": "npx",
+>       "args": ["-y", "mcp-remote", "https://mcp.newsleopard.com/mcp"]
+>     }
+>   }
+> }
+> ```
 
 ---
 

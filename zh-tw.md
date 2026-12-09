@@ -96,7 +96,18 @@ MCP（Model Context Protocol）是 Anthropic 推出的開放協定，讓 Claude 
 }
 ```
 
-> **OAuth 2.1 回呼網址說明：** 電子豹的動態用戶端註冊（`POST /oauth/register`，PKCE `S256`）僅接受 `https://` 與本機 loopback（`http://localhost`、`http://127.0.0.1`）回呼網址；若用戶端版本送出自訂 URI scheme（例如 `cursor://...`），伺服器會回傳 `400 invalid_redirect_uri`。遇到此情況時，可改以本機 loopback 轉接（`npx -y mcp-remote https://mcp.newsleopard.com/mcp`，**不要**加 `x-api-key` Header）透過 `http://localhost` 完成 OAuth 2.1 授權。
+> **OAuth 2.1 回呼網址說明：** 電子豹的動態用戶端註冊（`POST /oauth/register`，PKCE `S256`）僅接受 `https://` 與本機 loopback（`http://localhost`、`http://127.0.0.1`）回呼網址；若用戶端版本送出自訂 URI scheme（例如 `cursor://...`），伺服器會回傳 `400 invalid_redirect_uri`。遇到此情況時，請將上方設定檔中的 `newsleopard` 項目改為以下 stdio 轉接設定（需安裝 [Node.js](https://nodejs.org/)，且**不要**加 `x-api-key` Header），由用戶端啟動 `mcp-remote` 並透過 `http://localhost` 完成 OAuth 2.1 授權：
+>
+> ```json
+> {
+>   "mcpServers": {
+>     "newsleopard": {
+>       "command": "npx",
+>       "args": ["-y", "mcp-remote", "https://mcp.newsleopard.com/mcp"]
+>     }
+>   }
+> }
+> ```
 
 ---
 
