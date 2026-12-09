@@ -24,70 +24,67 @@ MCP（Model Context Protocol）是 Anthropic 推出的開放協定，讓 Claude 
 
 ## 事前準備
 
-- **Claude 方案**：需要 Claude Pro、Max、Team 或 Enterprise 方案（免費版不支援）
-- **電子豹帳號**：任何方案皆可使用
+- **Claude 帳號**：**Free** 方案可新增 1 個自訂 connector；**Pro、Max、Team、Enterprise** 方案皆支援（Team／Enterprise 需先由組織 Owner 新增，方案配額以 [Anthropic 官方說明](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) 為準）
+- **電子豹帳號**：請準備可登入電子豹後台的帳號
 
 ---
 
 ## 設定方式
 
-> **授權方式說明：** 電子豹 MCP Server（`https://mcp.newsleopard.com/mcp`）採用 **OAuth 2.1** 瀏覽器授權機制，**不接受 `x-api-key` Header**。
+> **授權方式說明：** 電子豹 MCP Server（`https://mcp.newsleopard.com/mcp`）採用 **OAuth 2.1** 瀏覽器授權機制（PKCE `S256` 與動態用戶端註冊 Dynamic Client Registration），**不接受 `x-api-key` Header**（帶入會回傳 `401 Unauthorized`）。
 
 ### Claude.ai（網頁版）— 推薦
 
 這是最簡單的連接方式，完全不需要安裝任何軟體。
 
-1. 前往 [Claude.ai](https://claude.ai) 並登入
-2. 點擊左下角的**頭像** → **Settings**（設定） → **Connectors**
-3. 捲到最下方，點擊 **Add custom connector**
-4. 在 URL 欄位輸入：
+#### 個人方案（Free、Pro、Max）
+
+1. 前往 [Claude.ai](https://claude.ai) 並登入，開啟 **Customize** → **Connectors**
+2. 點擊 **+**（**Add**） → **Add custom connector**
+3. 名稱填入 `電子豹`（或 `Newsleopard`），並在遠端 MCP Server URL 欄位輸入：
 
    ```text
    https://mcp.newsleopard.com/mcp
    ```
 
-5. 點擊 **Add** — 會跳轉到電子豹登入頁面
-6. 輸入你的電子豹帳號密碼，點擊**允許**授權
-7. 回到 Claude.ai，連接器顯示為 **Connected**
+4. 點擊 **Continue**，保留自動偵測的 OAuth 設定（電子豹支援自動動態註冊，無須填寫自訂 OAuth Client ID／Secret 或額外 Request Headers），再點擊 **Add**
+5. 回到 **Customize** → **Connectors**，找到剛新增的電子豹連接器並點擊 **Connect**
+6. 跳轉至電子豹登入頁後，輸入你的電子豹帳號密碼並點擊**允許**授權，連接器狀態即會顯示為 **Connected**
+
+#### 團隊與企業方案（Team、Enterprise）
+
+1. **組織管理員（Owner／Primary Owner）**：前往 **Organization settings** → **Connectors** → **Add** → 指向 **Custom** 並選擇 **Web**，貼上 `https://mcp.newsleopard.com/mcp` 後按 **Continue**，維持每位使用者各自 OAuth 登入與自動註冊設定（請勿填入固定 Request Headers），最後點擊 **Add**
+2. **團隊成員**：開啟 **Customize** → **Connectors**，找到組織已新增的電子豹連接器，點擊 **Connect**，登入電子豹帳號並點擊**允許**即可完成授權
 
 連接完成後：
 
-- 你可以在 Connectors 設定中開關個別功能
-- 連接器會自動同步到 Claude iOS 和 Android App
-- 手機端不需要額外設定
+- 在對話輸入框點擊 **+**（或輸入 `/`）→ **Connectors** 即可確認工具已啟用，也可在 **Customize** → **Connectors** 開關個別工具
+- 連接器會自動同步到 Claude iOS 和 Android App，手機端不需要額外設定
 
 ### Claude Desktop（桌面版）
 
-操作方式與網頁版相同，直接透過內建的 OAuth 2.1 Connectors 連接，無須額外安裝其他工具：
+桌面版同樣透過內建的 OAuth 2.1 Connectors 連接，無須安裝本機轉接工具或手動編輯設定檔：
 
-1. 開啟 Claude Desktop → 點擊**頭像** → **Settings** → **Connectors**
-2. 點擊 **Add custom connector**
-3. 輸入 URL：
-
-   ```text
-   https://mcp.newsleopard.com/mcp
-   ```
-
-4. 點擊 **Add** — 瀏覽器會自動開啟電子豹 OAuth 2.1 登入頁面
-5. 輸入電子豹帳號密碼並點擊**允許**授權
-6. 回到 Claude Desktop，連接器顯示為 **Connected** 即可使用
+- **個人方案（Free、Pro、Max）**：開啟 Claude Desktop → **Customize** → **Connectors** → **+**（**Add**） → **Add custom connector**，輸入 `https://mcp.newsleopard.com/mcp`，依序點擊 **Continue** → **Add**，再於連接器旁點擊 **Connect**，透過瀏覽器登入電子豹並點擊**允許**。
+- **團隊與企業方案（Team、Enterprise）**：先由組織 Owner 於 **Organization settings** → **Connectors**（**Add** → **Custom** → **Web** → **Continue** → **Add**）完成新增；成員再於 Claude Desktop 開啟 **Customize** → **Connectors** 點擊 **Connect**，登入電子豹並點擊**允許**。
 
 透過 Connectors UI 新增的連接器會自動同步到 Claude.ai 和手機 App。
 
 ### Claude Code（CLI）
 
-在終端機執行以下指令新增遠端 HTTP MCP Server：
+1. 在終端機（Claude Code 互動視窗外）執行以下指令新增遠端 HTTP MCP Server：
 
-```bash
-claude mcp add --transport http newsleopard https://mcp.newsleopard.com/mcp
-```
+   ```bash
+   claude mcp add --transport http newsleopard https://mcp.newsleopard.com/mcp
+   ```
 
-接著在 Claude Code 內輸入 `/mcp`（或首次呼叫工具時），系統會自動開啟瀏覽器進行 OAuth 2.1 登入與授權。
+2. 啟動 `claude` 進入互動介面，輸入 `/mcp`
+3. 在選單中選取 `newsleopard`（未授權時會標示需要登入），並選擇 **Authenticate**
+4. 系統會開啟瀏覽器前往電子豹登入頁，登入並點擊**允許**後回到終端機，即可完成連線並載入工具
 
-### Cursor
+### 其他 MCP Client（例如 Cursor）
 
-1. 開啟 **Settings** → **MCP** → **Add new global MCP server**（或編輯 `.cursor/mcp.json`）
-2. 填入以下遠端 MCP Server 設定（請勿設定 `x-api-key` Header）：
+於 `.cursor/mcp.json`（或全域 `~/.cursor/mcp.json`）設定遠端 MCP Server URL，請勿加入 `x-api-key` Header：
 
 ```json
 {
@@ -99,7 +96,7 @@ claude mcp add --transport http newsleopard https://mcp.newsleopard.com/mcp
 }
 ```
 
-3. 連線時 Cursor 會自動透過瀏覽器開啟電子豹登入頁面，登入並點擊**允許**即可完成 OAuth 2.1 授權。
+> **OAuth 2.1 回呼網址說明：** 電子豹的動態用戶端註冊（`POST /oauth/register`，PKCE `S256`）僅接受 `https://` 與本機 loopback（`http://localhost`、`http://127.0.0.1`）回呼網址；若用戶端版本送出自訂 URI scheme（例如 `cursor://...`），伺服器會回傳 `400 invalid_redirect_uri`。遇到此情況時，可改以本機 loopback 轉接（`npx -y mcp-remote https://mcp.newsleopard.com/mcp`，**不要**加 `x-api-key` Header）透過 `http://localhost` 完成 OAuth 2.1 授權。
 
 ---
 
@@ -189,23 +186,21 @@ Claude 會查詢你的帳戶餘額和寄送額度，同時根據歷史開信數�
 
 ## 常見問題
 
-### Claude.ai 沒有看到 Connectors 選項
+### 沒有看到新增 Custom Connector 的按鈕
 
-Custom Connectors 需要 Claude Pro、Max、Team 或 Enterprise 方案。免費版不支援此功能。
+- **Team／Enterprise 方案**：一般成員無法自行新增自訂連接器，請先由組織 **Owner** 或 **Primary Owner** 至 **Organization settings** → **Connectors** 新增 `https://mcp.newsleopard.com/mcp`，成員再到 **Customize** → **Connectors** 點擊 **Connect**。
+- **Free 方案**：Anthropic 目前允許 Free 方案新增 1 個自訂 connector；若已達上限，請先移除既有的自訂 connector 或升級方案（詳見 [Anthropic 官方說明](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)）。
 
 ### 連接時出現 401 錯誤
 
-- **請確認已完成 OAuth 2.1 授權**：請確認已在瀏覽器登入電子豹帳號並點擊「允許」授權；若授權已過期，請在設定中中斷連接後重新授權。
+- **請確認已完成 OAuth 2.1 授權**：請確認已在瀏覽器登入電子豹帳號並點擊「允許」授權；若授權已過期，請在 **Customize** → **Connectors** 中斷連接後重新點擊 **Connect** 授權。
 - **請勿傳送 `x-api-key` Header**：`https://mcp.newsleopard.com/mcp` 僅接受 OAuth 2.1 授權憑證，不接受後台產生的 `x-api-key`。若舊版設定檔中仍帶有 `x-api-key` Header（或指向舊的 `/sse` 路徑），請移除並改用上方 `https://mcp.newsleopard.com/mcp` 的 OAuth 2.1 連線方式。
 
 ### Claude Desktop 看不到電子豹工具
 
-1. 確認你的帳號為 Claude Pro、Max、Team 或 Enterprise 方案
-2. 開啟 **Settings** → **Connectors**，確認電子豹連接器狀態顯示為 **Connected**，且對應工具已開啟
-3. 完全關閉 Claude Desktop 後重新開啟
-4. 檢查 log 檔：
-   - macOS：`~/Library/Logs/Claude/mcp*.log`
-   - Windows：`%APPDATA%\Claude\logs\mcp*.log`
+1. 開啟 **Customize** → **Connectors**，確認電子豹連接器狀態顯示為 **Connected**（Team／Enterprise 成員若未看到連接器，請先請組織 Owner 至 **Organization settings** → **Connectors** 新增）
+2. 在對話輸入框點擊 **+**（或輸入 `/`）→ **Connectors**，確認電子豹工具已啟用
+3. 若狀態異常或授權失效，在 **Customize** → **Connectors** 中斷連接後重新按 **Connect** 完成電子豹 OAuth 2.1 授權，再完全關閉並重新開啟 Claude Desktop
 
 ### 回應速度比較慢
 
@@ -226,6 +221,6 @@ MCP 伺服器透過網路連接電子豹 API。第一次請求可能需要 2-3 �
 
 ## 需要協助？
 
-- **客服信箱：** <service@newsleopard.tw>
+- **客服信箱：** <service@newsleopard.com>
 - **電子豹官網：** <https://www.newsleopard.com>
 - **API 文件：** <https://newsleopard.com/api/v1/>

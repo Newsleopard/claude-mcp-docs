@@ -81,65 +81,62 @@ Once connected, you can ask Claude in natural language. Here are three end-to-en
 
 ## Setup Instructions
 
-> **Authentication:** The Newsleopard MCP Server (`https://mcp.newsleopard.com/mcp`) uses **OAuth 2.1** authorization exclusively. `x-api-key` headers are not accepted on MCP endpoints (`401 Unauthorized`).
+> **Authentication:** The Newsleopard MCP Server (`https://mcp.newsleopard.com/mcp`) uses **OAuth 2.1** authorization (Authorization Code + PKCE `S256`, with Dynamic Client Registration) exclusively. `x-api-key` headers are not accepted on MCP endpoints (`401 Unauthorized`).
 
 ### Claude.ai (Web)
 
-> **Requirement:** Claude Pro, Max, Team, or Enterprise plan
+> **Plan availability:** Anthropic supports up to 1 custom connector on the **Free** plan, as well as **Pro, Max, Team, and Enterprise** plans (see [Anthropic's Custom Connectors documentation](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) for current plan limits). On **Team and Enterprise** plans, an Organization Owner must register the connector before members can connect.
 
-1. Go to [Claude.ai](https://claude.ai) and sign in
-2. Click your **avatar** (bottom-left) → **Settings** → **Connectors**
-3. Scroll to the bottom and click **Add custom connector**
-4. Enter the URL:
+#### Individual Plans (Free, Pro, Max)
+
+1. Go to [Claude.ai](https://claude.ai), sign in, and open **Customize** → **Connectors**
+2. Click **+** (**Add**) → **Add custom connector**
+3. Enter the name `Newsleopard` and the Remote MCP server URL:
 
    ```text
    https://mcp.newsleopard.com/mcp
    ```
 
-5. Click **Add** — you will be redirected to the Newsleopard login page
-6. Enter your Newsleopard credentials and click **Allow** to authorize
-7. You will be returned to Claude.ai — the connector shows as **Connected**
+4. Click **Continue**, keep the automatically detected OAuth settings (Dynamic Client Registration — leave custom OAuth client credentials and request headers blank), and click **Add**
+5. In **Customize** → **Connectors**, locate **Newsleopard** and click **Connect**
+6. Sign in with your Newsleopard credentials in the browser and click **Allow** to authorize — the connector status changes to **Connected**
+
+#### Team & Enterprise Plans
+
+1. **Organization Owner / Primary Owner:** Open **Organization settings** → **Connectors** → **Add** → hover **Custom** → select **Web**, enter `https://mcp.newsleopard.com/mcp`, click **Continue**, keep user OAuth sign-in with automatic OAuth client registration (no fixed request headers), and click **Add**
+2. **Team members:** Go to **Customize** → **Connectors**, locate **Newsleopard**, click **Connect**, sign in with your Newsleopard account, and click **Allow** to authorize
 
 After connecting:
 
-- You can enable or disable individual tools in the Connectors settings
-- Connectors sync automatically to Claude iOS and Android apps
-- No additional setup needed on mobile devices
+- Ensure the connector is enabled in your chat via the **+** menu → **Connectors** (and toggle individual tools in **Customize** → **Connectors** as needed)
+- Connectors sync automatically to Claude iOS and Android apps with no extra mobile setup
 
 ### Claude Desktop
 
-> **Requirement:** Claude Pro, Max, Team, or Enterprise plan
+> **Plan availability:** Same as Claude.ai — **Free** (up to 1 custom connector), **Pro, Max, Team, and Enterprise** ([Anthropic documentation](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)).
 
-Uses the same OAuth 2.1 Connectors flow as Claude.ai — no extra local software required:
+Claude Desktop uses the same built-in OAuth 2.1 Connectors flow as Claude.ai — no local bridge or config file editing required:
 
-1. Open Claude Desktop → click your **avatar** → **Settings** → **Connectors**
-2. Click **Add custom connector**
-3. Enter the URL:
+- **Individual plans (Free, Pro, Max):** Open Claude Desktop → **Customize** → **Connectors** → **+** (**Add**) → **Add custom connector**, enter `https://mcp.newsleopard.com/mcp`, click **Continue** → **Add**, then click **Connect** to sign in to Newsleopard in your browser and click **Allow**.
+- **Team & Enterprise plans:** Have an Organization Owner add `https://mcp.newsleopard.com/mcp` in **Organization settings** → **Connectors** (**Add** → **Custom** → **Web** → **Continue** → **Add**), then open **Customize** → **Connectors** in Claude Desktop and click **Connect** to sign in and click **Allow**.
 
-   ```text
-   https://mcp.newsleopard.com/mcp
-   ```
-
-4. Click **Add** — your browser will open for Newsleopard OAuth 2.1 login
-5. Enter your Newsleopard credentials and click **Allow** to authorize
-6. Return to Claude Desktop — the connector shows as **Connected**
-
-Connectors added via the UI sync across Claude.ai and mobile devices.
+Connectors added via the UI sync across Claude.ai, Claude Desktop, and mobile devices.
 
 ### Claude Code (CLI)
 
-Run the following command in your terminal:
+1. Run the following command in your terminal (outside an active Claude Code session):
 
-```bash
-claude mcp add --transport http newsleopard https://mcp.newsleopard.com/mcp
-```
+   ```bash
+   claude mcp add --transport http newsleopard https://mcp.newsleopard.com/mcp
+   ```
 
-Then run `/mcp` inside Claude Code (or invoke a Newsleopard tool) to open your browser and complete the OAuth 2.1 authorization flow.
+2. Launch `claude` and run `/mcp` in the prompt
+3. Select `newsleopard` (shown as needing authentication) and choose **Authenticate** from the menu
+4. Complete the Newsleopard sign-in in your browser and click **Allow** — Claude Code will confirm the connection and load the tools
 
-### Cursor
+### Other MCP Clients (e.g., Cursor)
 
-1. Open **Settings** → **MCP** → **Add new global MCP server** (or edit `.cursor/mcp.json`)
-2. Configure the remote HTTP MCP server URL (do not set an `x-api-key` header):
+Configure the remote HTTP MCP server URL without any `x-api-key` header (for example in `.cursor/mcp.json` or `~/.cursor/mcp.json`):
 
 ```json
 {
@@ -151,7 +148,7 @@ Then run `/mcp` inside Claude Code (or invoke a Newsleopard tool) to open your b
 }
 ```
 
-3. Cursor will open your browser to sign in to Newsleopard and authorize via OAuth 2.1.
+> **OAuth 2.1 callback requirement:** Newsleopard's Dynamic Client Registration (`POST /oauth/register`, PKCE `S256`) accepts `https://` and loopback (`http://localhost`, `http://127.0.0.1`) callback URLs, and rejects custom URI schemes such as `cursor://` with `400 invalid_redirect_uri`. If your client version registers a `cursor://` callback URI instead of a local loopback callback, connect through a local loopback bridge (`npx -y mcp-remote https://mcp.newsleopard.com/mcp`, with **no** `x-api-key` header) so OAuth completes via `http://localhost`.
 
 ---
 
