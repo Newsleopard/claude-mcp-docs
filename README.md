@@ -26,9 +26,9 @@ Newsleopard (電子豹) is an email marketing and SMS platform based in Taiwan. 
 | Campaigns | Find campaigns; check sending status; read campaign content; run pre-send checks | Draft a campaign; edit draft content; pause a scheduled campaign before it starts sending |
 | Contact lists | Subscriber counts and open rates per list | Create an empty list |
 | Templates | Newsleopard's template gallery and your own templates | Save content as a template |
-| Automation | – | Stop an automation workflow, or restart one that was stopped. You provide its ID, which is the part after `/automations/` in the workflow's address in the dashboard. Publish a draft workflow in the dashboard |
+| Automation | – | Stop an automation workflow, or restart one that was stopped. You provide its ID, which is the part between `/automations/` and the next `/` in the workflow's address in the dashboard. Publish a draft workflow in the dashboard |
 | Transactional email and SMS (SureNotify) | Delivery events; dedicated SMS numbers; webhook settings | Send to 1 to 10 recipients per request |
-| Account | Email and SMS credits; verified senders; suggested send time | – |
+| Account | Email and SMS credits; verified senders; the day and hour your past emails were opened most | – |
 
 ---
 
