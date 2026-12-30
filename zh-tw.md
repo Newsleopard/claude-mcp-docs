@@ -234,7 +234,7 @@ Team 與 Enterprise 方案要先由 Owner 到 **Organization settings** → **Co
 
 ## 需要協助
 
-- **客服信箱：** <service@newsleopard.com>
+- **客服信箱：** <service@newsleopard.tw>
 - **聯絡頁與服務時間：** <https://www.newsleopard.com/zh/contact/>
 - **說明中心：** <https://newsleopard.gitbook.io/help-center>
 - **官網：** <https://www.newsleopard.com/zh/>

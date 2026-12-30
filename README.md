@@ -216,7 +216,7 @@ Add and verify a sender address or domain in the [Newsleopard dashboard](https:/
 
 ## Support
 
-- **Email:** <service@newsleopard.com>
+- **Email:** <service@newsleopard.tw>
 - **Contact page and hours:** <https://www.newsleopard.com/en/contact/>
 - **Help center (Traditional Chinese):** <https://newsleopard.gitbook.io/help-center>
 - **Website:** <https://www.newsleopard.com/en/>
