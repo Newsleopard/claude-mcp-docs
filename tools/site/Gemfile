@@ -1,0 +1,7 @@
+source "https://rubygems.org"
+
+# The same Jekyll, plugins and themes that GitHub Pages uses. The group makes
+# Jekyll load them, so Markdown files without front matter become pages.
+group :jekyll_plugins do
+  gem "github-pages", "= 233"
+end

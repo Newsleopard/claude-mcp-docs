@@ -1,0 +1,11 @@
+# Values GitHub Pages would look up through its API. Fixed here so the build
+# needs no GitHub access and gives the same output on every computer.
+url: https://newsleopard.github.io
+baseurl: /claude-mcp-docs
+github:
+  is_project_page: true
+  is_user_page: false
+  repository_nwo: Newsleopard/claude-mcp-docs
+  repository_url: https://github.com/Newsleopard/claude-mcp-docs
+  owner_name: Newsleopard
+  owner_url: https://github.com/Newsleopard

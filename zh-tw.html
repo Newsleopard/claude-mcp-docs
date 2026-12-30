@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>電子豹 MCP Server 使用說明 | Newsleopard MCP Server</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="電子豹 MCP Server 使用說明" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Documentation for the Newsleopard MCP Server. Connect your Newsleopard email and SMS account to Claude and other MCP clients." />
+<meta name="twitter:description" property="og:description" content="Documentation for the Newsleopard MCP Server. Connect your Newsleopard email and SMS account to Claude and other MCP clients." />
+<link rel="canonical" href="https://newsleopard.github.io/claude-mcp-docs/zh-tw.html" />
+<meta property="og:url" content="https://newsleopard.github.io/claude-mcp-docs/zh-tw.html" />
+<meta property="og:site_name" content="Newsleopard MCP Server" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="電子豹 MCP Server 使用說明" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Documentation for the Newsleopard MCP Server. Connect your Newsleopard email and SMS account to Claude and other MCP clients.","headline":"電子豹 MCP Server 使用說明","url":"https://newsleopard.github.io/claude-mcp-docs/zh-tw.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/claude-mcp-docs/assets/css/style.css?v=9a0c29c0891135d42fe7729f7935ac545018ba18">
+    <!--[if lt IE 9]>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <![endif]-->
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/claude-mcp-docs/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+        <h1><a href="https://newsleopard.github.io/claude-mcp-docs/">Newsleopard MCP Server</a></h1>
+
+        
+
+        <p>Documentation for the Newsleopard MCP Server. Connect your Newsleopard email and SMS account to Claude and other MCP clients.</p>
+
+        
+        <p class="view"><a href="https://github.com/Newsleopard/claude-mcp-docs">View the Project on GitHub <small>Newsleopard/claude-mcp-docs</small></a></p>
+        
+
+        
+
+        
+      </header>
+      <section>
+
+      <h1 id="電子豹-mcp-server-使用說明">電子豹 MCP Server 使用說明</h1>
+
+<p><a href="/claude-mcp-docs/">English</a></p>
+
+<p>電子豹（Newsleopard）是台灣的 EDM 與簡訊行銷平台。電子豹 MCP Server 把你的電子豹帳號連接到 Claude 與其他 MCP 用戶端，讓你用對話查看活動成效、準備電子報，以及寄送少量的交易信與簡訊。</p>
+
+<p><strong>Server URL：</strong> <code class="language-plaintext highlighter-rouge">https://mcp.newsleopard.com/mcp</code></p>
+
+<p><strong>本頁內容：</strong> <a href="#prepare">事前準備</a> · <a href="#features">可以做什麼</a> · <a href="#sending">寄送前的確認</a> · <a href="#setup">設定方式</a> · <a href="#examples">使用範例</a> · <a href="#limits">使用限制</a> · <a href="#troubleshooting">常見問題</a> · <a href="#privacy">資料與隱私</a> · <a href="#support">需要協助</a></p>
+
+<hr />
+
+<p><a id="prepare"></a></p>
+
+<h2 id="事前準備">事前準備</h2>
+
+<ul>
+  <li>可以登入<a href="https://app.newsleopard.com">電子豹後台</a>的帳號。連接後操作的就是這個帳號的資料。</li>
+  <li>支援遠端 Server 與 OAuth 登入的 MCP 用戶端，例如 Claude。</li>
+  <li>只有要寄交易信與簡訊時才需要：帳號已開通 SureNotify（電子豹的交易訊息服務）且有可用額度。交易信另外需要在電子豹完成驗證的寄件網域。</li>
+</ul>
+
+<hr />
+
+<p><a id="features"></a></p>
+
+<h2 id="可以做什麼">可以做什麼</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>範圍</th>
+      <th>查詢</th>
+      <th>建立或變更</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>活動成效</td>
+      <td>開信、點擊、退信、退訂數據；各連結點擊數；2 到 5 個活動並排比較；已啟用追蹤時的 GA4 電商數據</td>
+      <td>匯出每位收件人的 CSV 明細</td>
+    </tr>
+    <tr>
+      <td>電子報活動</td>
+      <td>搜尋活動、查寄送狀態、讀取活動內容、寄送前檢查</td>
+      <td>建立草稿、修改草稿內容、暫停已排程但還沒開始寄的活動</td>
+    </tr>
+    <tr>
+      <td>名單群組</td>
+      <td>各群組的訂閱人數與開信率</td>
+      <td>建立空的名單群組</td>
+    </tr>
+    <tr>
+      <td>範本</td>
+      <td>電子豹範本庫與你自己的範本</td>
+      <td>把內容另存為範本</td>
+    </tr>
+    <tr>
+      <td>自動化</td>
+      <td>–</td>
+      <td>停止自動化腳本，或重新啟動已停止的腳本。需提供腳本編號，也就是後台網址中 <code class="language-plaintext highlighter-rouge">/automations/</code> 與下一個 <code class="language-plaintext highlighter-rouge">/</code> 之間的那一段。草稿請到電子豹後台發布</td>
+    </tr>
+    <tr>
+      <td>交易信與簡訊（SureNotify）</td>
+      <td>投遞事件、簡訊專屬門號、Webhook 設定</td>
+      <td>每次寄給 1 到 10 位收件人</td>
+    </tr>
+    <tr>
+      <td>帳戶</td>
+      <td>Email 與簡訊額度、已驗證的寄件人、過去開信最多的星期與時段</td>
+      <td>–</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<p><a id="sending"></a></p>
+
+<h2 id="寄送前的確認">寄送前的確認</h2>
+
+<p>查詢資料不會寄出任何東西。會寄出訊息的動作，都要先由你在電子豹的網頁上核准。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>動作</th>
+      <th>流程</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>建立活動草稿</td>
+      <td>草稿存進你的電子豹帳號，不會寄出。</td>
+    </tr>
+    <tr>
+      <td>寄送活動</td>
+      <td>在表單確認內容後按「建立並寄送」，開啟確認頁登入並核准，再回表單按一次送出。</td>
+    </tr>
+    <tr>
+      <td>寄送交易信或簡訊</td>
+      <td>Claude 先顯示預覽與確認連結。你在確認頁核准後，Claude 再送出第二次請求才會寄出。</td>
+    </tr>
+    <tr>
+      <td>重新啟動已停止的自動化腳本</td>
+      <td>先在確認頁核准。啟動後，系統會寄給符合觸發條件的聯絡人。</td>
+    </tr>
+    <tr>
+      <td>暫停已排程的活動或停止腳本</td>
+      <td>直接生效，不經過確認頁。暫停會取消已排定的寄送，要再寄必須重新編輯並排程。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>確認頁的網域是 <code class="language-plaintext highlighter-rouge">auth.newsleopard.com</code>，請用連接時的同一個電子豹帳號登入。請在建立寄送預覽後 15 分鐘內完成核准與送出，每次核准只能用一次。核准後如果內容有變動，需要重新核准。</p>
+
+<hr />
+
+<p><a id="setup"></a></p>
+
+<h2 id="設定方式">設定方式</h2>
+
+<p>Server 使用 OAuth 2.1（授權碼流程、PKCE <code class="language-plaintext highlighter-rouge">S256</code>、動態用戶端註冊）。你是在電子豹自己的頁面登入，密碼不會交給 Claude。Server 不接受 API Key：只帶 <code class="language-plaintext highlighter-rouge">x-api-key</code> Header 而沒有 OAuth 權杖的請求會收到 <code class="language-plaintext highlighter-rouge">401 Unauthorized</code>。</p>
+
+<p>以下步驟依 <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Anthropic 的自訂 connector 說明</a>撰寫，核對日期為 2026 年 12 月 30 日。Free、Pro、Max、Ultra、Team、Enterprise 方案都可以使用自訂 connector，Free 方案上限為 1 個。</p>
+
+<h3 id="claude-網頁版與桌面版個人方案">Claude 網頁版與桌面版：個人方案</h3>
+
+<ol>
+  <li>在 <a href="https://claude.ai">Claude</a> 開啟 <a href="https://claude.ai/customize/connectors"><strong>Customize</strong> → <strong>Connectors</strong></a>。</li>
+  <li>點 <strong>+ Add</strong> → <strong>Add custom connector</strong>。</li>
+  <li>
+    <p>輸入 Server URL，點 <strong>Continue</strong>：</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://mcp.newsleopard.com/mcp
+</code></pre></div>    </div>
+  </li>
+  <li>確認名稱是 <code class="language-plaintext highlighter-rouge">Newsleopard</code>，保留自動偵測的 OAuth 登入設定，點 <strong>Add</strong>。Client ID、Client Secret 與額外的 Header 都留空。</li>
+  <li>在 connector 清單找到 <strong>Newsleopard</strong>，點 <strong>Connect</strong>。</li>
+  <li>用電子豹帳號登入，點<strong>允許</strong>。</li>
+</ol>
+
+<h3 id="claude-網頁版與桌面版team-與-enterprise">Claude 網頁版與桌面版：Team 與 Enterprise</h3>
+
+<ol>
+  <li><strong>Owner 新增一次</strong>：到 <strong>Organization settings</strong> → <strong>Connectors</strong> → <strong>Add</strong> → <strong>Custom</strong> → <strong>Web</strong>，輸入 <code class="language-plaintext highlighter-rouge">https://mcp.newsleopard.com/mcp</code>，點 <strong>Continue</strong>，保留自動偵測的 OAuth 設定，點 <strong>Add</strong>。</li>
+  <li><strong>每位成員各自連接</strong>：到 <strong>Customize</strong> → <strong>Connectors</strong> 找到 <strong>Newsleopard</strong>，點 <strong>Connect</strong>，用電子豹帳號登入後點<strong>允許</strong>。</li>
+</ol>
+
+<p>要在對話中使用，請點 <strong>+</strong> → <strong>Connectors</strong>，打開 <strong>Newsleopard</strong>。在網頁版新增的 connector，在 Claude Desktop 與 Claude 手機 App 也能使用。</p>
+
+<h3 id="claude-code">Claude Code</h3>
+
+<ol>
+  <li>
+    <p>在終端機執行：</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>claude mcp add <span class="nt">--transport</span> http newsleopard https://mcp.newsleopard.com/mcp
+</code></pre></div>    </div>
+  </li>
+  <li>啟動 <code class="language-plaintext highlighter-rouge">claude</code>，輸入 <code class="language-plaintext highlighter-rouge">/mcp</code>。</li>
+  <li>選 <code class="language-plaintext highlighter-rouge">newsleopard</code>，再選 <strong>Authenticate</strong>。</li>
+  <li>在瀏覽器登入電子豹，點<strong>允許</strong>。</li>
+</ol>
+
+<h3 id="chatgpt">ChatGPT</h3>
+
+<p>方案需求與步驟請看<a href="https://www.newsleopard.com/zh/chatgpt/">在 ChatGPT 使用電子豹</a>。</p>
+
+<h3 id="其他-mcp-用戶端例如-cursor">其他 MCP 用戶端（例如 Cursor）</h3>
+
+<p>把 Server URL 加到用戶端的 MCP 設定檔，例如 <code class="language-plaintext highlighter-rouge">.cursor/mcp.json</code> 或 <code class="language-plaintext highlighter-rouge">~/.cursor/mcp.json</code>。不要加 <code class="language-plaintext highlighter-rouge">x-api-key</code> Header。</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"newsleopard"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://mcp.newsleopard.com/mcp"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Server 接受 <code class="language-plaintext highlighter-rouge">https://</code> 與本機（<code class="language-plaintext highlighter-rouge">http://localhost</code>、<code class="language-plaintext highlighter-rouge">http://127.0.0.1</code>）的回呼網址，不接受 <code class="language-plaintext highlighter-rouge">cursor://</code> 這類自訂 scheme，會回傳 <code class="language-plaintext highlighter-rouge">400 invalid_redirect_uri</code>。如果你的用戶端註冊的是自訂 scheme，請改用下面的設定。它需要 <a href="https://nodejs.org/">Node.js</a>，並透過 <code class="language-plaintext highlighter-rouge">http://localhost</code> 完成登入：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"newsleopard"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"npx"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"-y"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mcp-remote"</span><span class="p">,</span><span class="w"> </span><span class="s2">"https://mcp.newsleopard.com/mcp"</span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<p><a id="examples"></a></p>
+
+<h2 id="使用範例">使用範例</h2>
+
+<p>實際呼叫的工具會依你的問法略有不同。</p>
+
+<h3 id="1-查看近期活動成效">1. 查看近期活動成效</h3>
+
+<p><strong>你可以說：</strong>「列出我最近的電子報成效，再比較點擊率最高的兩封。」</p>
+
+<p><strong>Claude 會做的事：</strong> 呼叫 <code class="language-plaintext highlighter-rouge">get_recent_campaigns_summary</code> 取得最近 10 個已完成的活動，再用 <code class="language-plaintext highlighter-rouge">compare_campaigns</code> 比較你指定的兩個。</p>
+
+<p><strong>你會看到：</strong> 每個活動的寄送日期、到達數、開信率與點擊率，接著是到達、開啟、點擊、退信與退訂數的比較。帳號沒有已完成的活動時，Claude 會直接告訴你。</p>
+
+<h3 id="2-建立電子報草稿先不寄出">2. 建立電子報草稿，先不寄出</h3>
+
+<p><strong>你可以說：</strong>「幫我寫一封春季特賣電子報，名單我會在表單裡選，先不要寄。」</p>
+
+<p><strong>Claude 會做的事：</strong> 呼叫 <code class="language-plaintext highlighter-rouge">get_verified_senders</code> 確認可用的寄件人，寫好信件後呼叫 <code class="language-plaintext highlighter-rouge">draft_campaign</code>。</p>
+
+<p><strong>你會看到：</strong> 草稿存進你的電子豹帳號，還沒有選名單。在支援互動介面的用戶端，還會出現含信件預覽、主旨、寄件人與名單的表單。請在表單選好名單，再按「儲存草稿」把名單存進草稿，或依<a href="#sending">寄送前的確認</a>進行寄送。要改內容就直接告訴 Claude，例如「把按鈕改成深綠色」。這會清除草稿裡已存的名單，改完要重新選。用戶端沒有顯示表單時，請到<a href="https://app.newsleopard.com">電子豹後台</a>開啟草稿並選名單。</p>
+
+<h3 id="3-用簡訊寄出貨通知">3. 用簡訊寄出貨通知</h3>
+
+<p><strong>你可以說：</strong>「傳簡訊給 09xx-xxx-xxx：您的訂單 A123 已出貨。」（請換成真實的手機號碼）</p>
+
+<p><strong>Claude 會做的事：</strong> 呼叫 <code class="language-plaintext highlighter-rouge">send_sms</code> 建立預覽。你核准後，再呼叫一次 <code class="language-plaintext highlighter-rouge">send_sms</code> 寄出。</p>
+
+<p><strong>你會看到：</strong> 收件人、簡訊內容與確認連結。你在確認頁登入並核准之前，不會寄出任何東西。核准後請回來告訴 Claude 已經核准。寄送會使用簡訊額度。</p>
+
+<h3 id="4-查交易信有沒有送達">4. 查交易信有沒有送達</h3>
+
+<p><strong>你可以說：</strong>「昨天寄給 alex@example.com 的收據有送到嗎？」</p>
+
+<p><strong>Claude 會做的事：</strong> 用收件人與日期範圍呼叫 <code class="language-plaintext highlighter-rouge">get_transactional_email_events</code>。</p>
+
+<p><strong>你會看到：</strong> 這位收件人的事件紀錄，例如已接受、已投遞、已開信、已點擊或退信。</p>
+
+<hr />
+
+<p><a id="limits"></a></p>
+
+<h2 id="使用限制">使用限制</h2>
+
+<ul>
+  <li><strong>收件人數：</strong> 交易信與簡訊每次 1 到 10 位。大量或自動化寄送請用電子報活動，或使用<a href="https://newsleopard.com/api/v1/">電子豹 API</a>。</li>
+  <li><strong>簡訊長度：</strong> 代入變數後最多 268 字。台灣門號只接受手機號碼。</li>
+  <li><strong>簡訊中的連結：</strong> 台灣簡訊內的網址，網域必須事先通過審核。寄送前請先聯絡客服。</li>
+  <li><strong>附件：</strong> 交易信不支援附件，請改放連結。</li>
+  <li><strong>投遞事件：</strong> 每次查詢最多涵蓋 30 天、回傳 50 筆。</li>
+  <li><strong>敏感內容：</strong> 請不要用這個 connector 寄送或儲存密碼、一次性驗證碼、信用卡號、身分證字號或健康資料。驗證碼請由你自己的系統透過 API 寄送。</li>
+  <li><strong>聯絡人：</strong> 無法匯入、修改或刪除個別聯絡人，請到<a href="https://app.newsleopard.com">電子豹後台</a>操作。</li>
+</ul>
+
+<hr />
+
+<p><a id="troubleshooting"></a></p>
+
+<h2 id="常見問題">常見問題</h2>
+
+<h3 id="看不到add-custom-connector">看不到「Add custom connector」</h3>
+
+<p>Team 與 Enterprise 方案要先由 Owner 到 <strong>Organization settings</strong> → <strong>Connectors</strong> 新增。Free 方案則可能已達 1 個自訂 connector 的上限。</p>
+
+<h3 id="無法登入或出現-401">無法登入，或出現 401</h3>
+
+<ol>
+  <li>確認網址是 <code class="language-plaintext highlighter-rouge">https://mcp.newsleopard.com/mcp</code>。舊設定檔如果還有 <code class="language-plaintext highlighter-rouge">/sse</code> 網址或 <code class="language-plaintext highlighter-rouge">x-api-key</code> Header，請更換網址並移除 Header。</li>
+  <li>到 <strong>Customize</strong> → <strong>Connectors</strong> 中斷 <strong>Newsleopard</strong>，再點一次 <strong>Connect</strong>。</li>
+  <li>在跳出的同一個瀏覽器視窗完成登入，並點<strong>允許</strong>。</li>
+  <li>如果出現「Unknown client」，請移除這個 connector 後重新新增。</li>
+</ol>
+
+<h3 id="claude-沒有使用電子豹的工具">Claude 沒有使用電子豹的工具</h3>
+
+<p>確認該對話的 <strong>+</strong> → <strong>Connectors</strong> 已打開 <strong>Newsleopard</strong>，並在訊息中提到「電子豹」。</p>
+
+<h3 id="已經核准但沒有寄出">已經核准，但沒有寄出</h3>
+
+<p>在網頁上核准並不會直接寄出。</p>
+
+<ul>
+  <li><strong>活動：</strong> 回到活動表單，按「2. 已完成網頁確認，立即送出」。只告訴 Claude 已經核准，活動不會寄出。</li>
+  <li><strong>交易信、簡訊或自動化腳本：</strong> 回到對話，告訴 Claude 已經核准。</li>
+</ul>
+
+<p>如果建立預覽後已經超過 15 分鐘，請重新開始，取得新的確認連結。</p>
+
+<h3 id="結果顯示投遞結果未明">結果顯示投遞結果未明</h3>
+
+<p>連線在得知結果前就逾時了，訊息可能已經寄出。重寄可能讓同一個人收到兩次，也會重複扣額度。</p>
+
+<ol>
+  <li>先到電子豹查看活動或投遞事件。</li>
+  <li>查不到事件，或事件無法對應到這次寄送時，請不要重寄。沒有事件不代表沒有寄出。</li>
+  <li>不要對全部收件人重寄。只有某位收件人的退信或退件（bounce）事件屬於這次寄送時，才針對那一位重新建立預覽並核准。已接受（accept）或重試中（retry）不是最終結果，訊息仍可能送達。</li>
+</ol>
+
+<p>無法判斷時，請<a href="#support">聯絡客服</a>。</p>
+
+<h3 id="無法使用交易信或簡訊">無法使用交易信或簡訊</h3>
+
+<p>帳號需要開通 SureNotify 且有可用額度，交易信還需要已驗證的寄件網域。只有 EDM 方案並不夠。不確定帳號開通了哪些產品，請<a href="#support">聯絡客服</a>。</p>
+
+<h3 id="沒有已驗證的寄件人">沒有已驗證的寄件人</h3>
+
+<p>請到<a href="https://app.newsleopard.com">電子豹後台</a>新增並驗證寄件地址或網域，再試一次。</p>
+
+<hr />
+
+<p><a id="privacy"></a></p>
+
+<h2 id="資料與隱私">資料與隱私</h2>
+
+<ul>
+  <li>Server 只會讀取與變更你登入的那個電子豹帳號的資料。</li>
+  <li>請求使用 HTTPS 傳輸。</li>
+  <li>要停止連接，請在用戶端的 connector 設定中斷或移除 <strong>Newsleopard</strong>。</li>
+  <li>蒐集哪些資料、如何使用、保存多久，請看<a href="https://mcp.newsleopard.com/legal/privacy-policy">隱私權政策</a>；另請參閱<a href="https://mcp.newsleopard.com/legal/terms-of-use">使用條款</a>。</li>
+</ul>
+
+<hr />
+
+<p><a id="support"></a></p>
+
+<h2 id="需要協助">需要協助</h2>
+
+<ul>
+  <li><strong>客服信箱：</strong> <a href="mailto:service@newsleopard.tw">service@newsleopard.tw</a></li>
+  <li><strong>聯絡頁與服務時間：</strong> <a href="https://www.newsleopard.com/zh/contact/">https://www.newsleopard.com/zh/contact/</a></li>
+  <li><strong>說明中心：</strong> <a href="https://newsleopard.gitbook.io/help-center">https://newsleopard.gitbook.io/help-center</a></li>
+  <li><strong>官網：</strong> <a href="https://www.newsleopard.com/zh/">https://www.newsleopard.com/zh/</a></li>
+</ul>
+
+<p>回報問題時，請附上使用的用戶端、發生時間與錯誤文字。請不要傳送密碼或存取權杖。</p>
+
+
+      </section>
+      <footer>
+        
+        <p>This project is maintained by <a href="https://github.com/Newsleopard">Newsleopard</a></p>
+        
+        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
+      </footer>
+    </div>
+    <script src="/claude-mcp-docs/assets/js/scale.fix.js"></script>
+  </body>
+</html>

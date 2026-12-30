@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Newsleopard MCP Server Documentation | Newsleopard MCP Server</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Newsleopard MCP Server Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Documentation for the Newsleopard MCP Server. Connect your Newsleopard email and SMS account to Claude and other MCP clients." />
+<meta name="twitter:description" property="og:description" content="Documentation for the Newsleopard MCP Server. Connect your Newsleopard email and SMS account to Claude and other MCP clients." />
+<link rel="canonical" href="https://newsleopard.github.io/claude-mcp-docs/" />
+<meta property="og:url" content="https://newsleopard.github.io/claude-mcp-docs/" />
+<meta property="og:site_name" content="Newsleopard MCP Server" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Newsleopard MCP Server Documentation" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","description":"Documentation for the Newsleopard MCP Server. Connect your Newsleopard email and SMS account to Claude and other MCP clients.","headline":"Newsleopard MCP Server Documentation","name":"Newsleopard MCP Server","url":"https://newsleopard.github.io/claude-mcp-docs/"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/claude-mcp-docs/assets/css/style.css?v=9a0c29c0891135d42fe7729f7935ac545018ba18">
+    <!--[if lt IE 9]>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <![endif]-->
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/claude-mcp-docs/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+        <h1><a href="https://newsleopard.github.io/claude-mcp-docs/">Newsleopard MCP Server</a></h1>
+
+        
+
+        <p>Documentation for the Newsleopard MCP Server. Connect your Newsleopard email and SMS account to Claude and other MCP clients.</p>
+
+        
+        <p class="view"><a href="https://github.com/Newsleopard/claude-mcp-docs">View the Project on GitHub <small>Newsleopard/claude-mcp-docs</small></a></p>
+        
+
+        
+
+        
+      </header>
+      <section>
+
+      <h1 id="newsleopard-mcp-server-documentation">Newsleopard MCP Server Documentation</h1>
+
+<p><a href="/claude-mcp-docs/zh-tw.html">繁體中文版</a></p>
+
+<p>Newsleopard (電子豹) is an email marketing and SMS platform based in Taiwan. The Newsleopard MCP Server connects your Newsleopard account to Claude and other MCP clients, so you can review campaign results, prepare email campaigns, and send small batches of transactional email and SMS by asking in plain language.</p>
+
+<p><strong>Server URL:</strong> <code class="language-plaintext highlighter-rouge">https://mcp.newsleopard.com/mcp</code></p>
+
+<p><strong>On this page:</strong> <a href="#requirements">Requirements</a> · <a href="#what-you-can-do">What you can do</a> · <a href="#how-sending-works">How sending works</a> · <a href="#setup">Setup</a> · <a href="#usage-examples">Usage examples</a> · <a href="#limits">Limits</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="#data-and-privacy">Data and privacy</a> · <a href="#support">Support</a></p>
+
+<hr />
+
+<h2 id="requirements">Requirements</h2>
+
+<ul>
+  <li>A Newsleopard account you can sign in to at <a href="https://app.newsleopard.com">app.newsleopard.com</a>. The connector works with the data in that account.</li>
+  <li>An MCP client that supports remote servers with OAuth sign-in, such as Claude.</li>
+  <li>For transactional email and SMS only: SureNotify, Newsleopard’s transactional messaging product, active on the account with available credits. Transactional email also needs a sending domain you have verified in Newsleopard.</li>
+</ul>
+
+<hr />
+
+<h2 id="what-you-can-do">What you can do</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Area</th>
+      <th>Read</th>
+      <th>Create or change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Campaign results</td>
+      <td>Open, click, bounce, and unsubscribe figures; per-link clicks; side-by-side comparison of 2 to 5 campaigns; GA4 e-commerce data when tracking is enabled</td>
+      <td>Export per-recipient CSV files</td>
+    </tr>
+    <tr>
+      <td>Campaigns</td>
+      <td>Find campaigns; check sending status; read campaign content; run pre-send checks</td>
+      <td>Draft a campaign; edit draft content; pause a scheduled campaign before it starts sending</td>
+    </tr>
+    <tr>
+      <td>Contact lists</td>
+      <td>Subscriber counts and open rates per list</td>
+      <td>Create an empty list</td>
+    </tr>
+    <tr>
+      <td>Templates</td>
+      <td>Newsleopard’s template gallery and your own templates</td>
+      <td>Save content as a template</td>
+    </tr>
+    <tr>
+      <td>Automation</td>
+      <td>–</td>
+      <td>Stop an automation workflow, or restart one that was stopped. You provide its ID, which is the part between <code class="language-plaintext highlighter-rouge">/automations/</code> and the next <code class="language-plaintext highlighter-rouge">/</code> in the workflow’s address in the dashboard. Publish a draft workflow in the dashboard</td>
+    </tr>
+    <tr>
+      <td>Transactional email and SMS (SureNotify)</td>
+      <td>Delivery events; dedicated SMS numbers; webhook settings</td>
+      <td>Send to 1 to 10 recipients per request</td>
+    </tr>
+    <tr>
+      <td>Account</td>
+      <td>Email and SMS credits; verified senders; the day and hour your past emails were opened most</td>
+      <td>–</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="how-sending-works">How sending works</h2>
+
+<p>Reading data never sends anything. Actions that deliver messages need your approval on a Newsleopard web page.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>What happens</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Draft a campaign</td>
+      <td>The draft is saved to your Newsleopard account. Nothing is sent.</td>
+    </tr>
+    <tr>
+      <td>Send a campaign</td>
+      <td>You review the form, choose <strong>Create &amp; Send</strong>, open the confirmation page, sign in, and approve. Then you confirm once more in the form.</td>
+    </tr>
+    <tr>
+      <td>Send transactional email or SMS</td>
+      <td>Claude shows a preview and a confirmation link. After you approve on that page, Claude makes a second request to send.</td>
+    </tr>
+    <tr>
+      <td>Restart a stopped automation workflow</td>
+      <td>You approve on the confirmation page first. Once restarted, the workflow sends to contacts who meet its trigger conditions.</td>
+    </tr>
+    <tr>
+      <td>Pause a scheduled campaign or stop a workflow</td>
+      <td>Takes effect without the confirmation page. Pausing cancels the scheduled send. To send the campaign later, edit and schedule it again.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The confirmation page is on <code class="language-plaintext highlighter-rouge">auth.newsleopard.com</code>. Sign in with the same Newsleopard account that you connected. Approve and send within 15 minutes after the preview is created. Each approval works for one send. If the content changes after you approve, you need to approve again.</p>
+
+<hr />
+
+<h2 id="setup">Setup</h2>
+
+<p>The server uses OAuth 2.1 (authorization code with PKCE <code class="language-plaintext highlighter-rouge">S256</code> and Dynamic Client Registration). You sign in on Newsleopard’s own page, and your password is not shared with Claude. API keys are not accepted: a request with an <code class="language-plaintext highlighter-rouge">x-api-key</code> header and no OAuth token returns <code class="language-plaintext highlighter-rouge">401 Unauthorized</code>.</p>
+
+<p>Steps below follow <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Anthropic’s custom connector guide</a>, checked on 30 December 2026. Custom connectors are available on Free, Pro, Max, Ultra, Team, and Enterprise plans. Free plans can add one.</p>
+
+<h3 id="claude-web-and-desktop-individual-plans">Claude (web and desktop): individual plans</h3>
+
+<ol>
+  <li>In <a href="https://claude.ai">Claude</a>, open <a href="https://claude.ai/customize/connectors"><strong>Customize</strong> → <strong>Connectors</strong></a>.</li>
+  <li>Click <strong>+ Add</strong> → <strong>Add custom connector</strong>.</li>
+  <li>
+    <p>Enter the server URL and click <strong>Continue</strong>:</p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://mcp.newsleopard.com/mcp
+</code></pre></div>    </div>
+  </li>
+  <li>Check that the name is <code class="language-plaintext highlighter-rouge">Newsleopard</code>, keep the detected OAuth sign-in settings, and click <strong>Add</strong>. Leave the client ID, client secret, and extra headers empty.</li>
+  <li>Find <strong>Newsleopard</strong> in the connector list and click <strong>Connect</strong>.</li>
+  <li>Sign in with your Newsleopard account and click <strong>Allow</strong>.</li>
+</ol>
+
+<h3 id="claude-web-and-desktop-team-and-enterprise">Claude (web and desktop): Team and Enterprise</h3>
+
+<ol>
+  <li><strong>An Owner adds the connector once.</strong> Go to <strong>Organization settings</strong> → <strong>Connectors</strong> → <strong>Add</strong> → <strong>Custom</strong> → <strong>Web</strong>, enter <code class="language-plaintext highlighter-rouge">https://mcp.newsleopard.com/mcp</code>, click <strong>Continue</strong>, keep the detected OAuth settings, and click <strong>Add</strong>.</li>
+  <li><strong>Each member connects.</strong> Go to <strong>Customize</strong> → <strong>Connectors</strong>, find <strong>Newsleopard</strong>, click <strong>Connect</strong>, sign in with a Newsleopard account, and click <strong>Allow</strong>.</li>
+</ol>
+
+<p>To use the connector in a chat, click <strong>+</strong> → <strong>Connectors</strong> and turn on <strong>Newsleopard</strong>. A connector added on the web is also available in Claude Desktop and the Claude mobile apps.</p>
+
+<h3 id="claude-code">Claude Code</h3>
+
+<ol>
+  <li>
+    <p>In your terminal, run:</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>claude mcp add <span class="nt">--transport</span> http newsleopard https://mcp.newsleopard.com/mcp
+</code></pre></div>    </div>
+  </li>
+  <li>Start <code class="language-plaintext highlighter-rouge">claude</code> and enter <code class="language-plaintext highlighter-rouge">/mcp</code>.</li>
+  <li>Select <code class="language-plaintext highlighter-rouge">newsleopard</code>, then <strong>Authenticate</strong>.</li>
+  <li>Sign in to Newsleopard in the browser and click <strong>Allow</strong>.</li>
+</ol>
+
+<h3 id="chatgpt">ChatGPT</h3>
+
+<p>See <a href="https://www.newsleopard.com/en/chatgpt/">Connect Newsleopard in ChatGPT</a> for current plan requirements and steps.</p>
+
+<h3 id="other-mcp-clients-for-example-cursor">Other MCP clients (for example, Cursor)</h3>
+
+<p>Add the server URL to the client’s MCP configuration, such as <code class="language-plaintext highlighter-rouge">.cursor/mcp.json</code> or <code class="language-plaintext highlighter-rouge">~/.cursor/mcp.json</code>. Do not add an <code class="language-plaintext highlighter-rouge">x-api-key</code> header.</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"newsleopard"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://mcp.newsleopard.com/mcp"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The server accepts <code class="language-plaintext highlighter-rouge">https://</code> and loopback (<code class="language-plaintext highlighter-rouge">http://localhost</code>, <code class="language-plaintext highlighter-rouge">http://127.0.0.1</code>) callback URLs. It rejects custom schemes such as <code class="language-plaintext highlighter-rouge">cursor://</code> with <code class="language-plaintext highlighter-rouge">400 invalid_redirect_uri</code>. If your client registers a custom scheme, use this configuration instead. It needs <a href="https://nodejs.org/">Node.js</a> and completes sign-in over <code class="language-plaintext highlighter-rouge">http://localhost</code>:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"newsleopard"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"npx"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"-y"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mcp-remote"</span><span class="p">,</span><span class="w"> </span><span class="s2">"https://mcp.newsleopard.com/mcp"</span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h2 id="usage-examples">Usage examples</h2>
+
+<p>The tools Claude calls can differ slightly from the ones listed here, depending on how you ask.</p>
+
+<h3 id="1-review-recent-campaign-results">1. Review recent campaign results</h3>
+
+<p><strong>You ask:</strong> “Show me how my recent email campaigns performed, then compare the two with the highest click rates.”</p>
+
+<p><strong>What Claude does:</strong> Calls <code class="language-plaintext highlighter-rouge">get_recent_campaigns_summary</code> for your 10 most recent completed campaigns, then <code class="language-plaintext highlighter-rouge">compare_campaigns</code> for the two you asked about.</p>
+
+<p><strong>You see:</strong> Each campaign’s send date, delivered count, open rate, and click rate, followed by a comparison of delivered, opened, clicked, bounced, and unsubscribed counts. If the account has no completed campaigns, Claude tells you so.</p>
+
+<h3 id="2-draft-an-email-campaign-without-sending-it">2. Draft an email campaign without sending it</h3>
+
+<p><strong>You ask:</strong> “Draft a spring sale newsletter. I’ll choose the list in the form. Don’t send it yet.”</p>
+
+<p><strong>What Claude does:</strong> Calls <code class="language-plaintext highlighter-rouge">get_verified_senders</code> to find sender addresses you can use, writes the email, then calls <code class="language-plaintext highlighter-rouge">draft_campaign</code>.</p>
+
+<p><strong>You see:</strong> A draft saved in your Newsleopard account with no list selected and, in clients that support interactive tools, a form with the email preview, subject, sender, and lists. Select a list in the form, then choose <strong>Save as Draft</strong> to keep it in the draft, or start the approval steps in <a href="#how-sending-works">How sending works</a>. To change the content, ask Claude, for example, “Change the button color to dark green.” This clears the list saved in the draft, so select it again afterward. In clients that do not show the form, open the draft in the <a href="https://app.newsleopard.com">Newsleopard dashboard</a>.</p>
+
+<h3 id="3-send-a-shipping-notice-by-sms">3. Send a shipping notice by SMS</h3>
+
+<p><strong>You ask:</strong> “Text 09xx-xxx-xxx: Your order A123 has shipped.” (Use a real mobile number.)</p>
+
+<p><strong>What Claude does:</strong> Calls <code class="language-plaintext highlighter-rouge">send_sms</code> to create a preview. After you approve, it calls <code class="language-plaintext highlighter-rouge">send_sms</code> again to send.</p>
+
+<p><strong>You see:</strong> The recipient, message text, and a confirmation link. Nothing is sent until you sign in on that page and approve. Then tell Claude that you approved it. Sending uses SMS credits.</p>
+
+<h3 id="4-check-whether-a-transactional-email-arrived">4. Check whether a transactional email arrived</h3>
+
+<p><strong>You ask:</strong> “Was the receipt we sent to alex@example.com yesterday delivered?”</p>
+
+<p><strong>What Claude does:</strong> Calls <code class="language-plaintext highlighter-rouge">get_transactional_email_events</code> with the recipient and date range.</p>
+
+<p><strong>You see:</strong> The recorded events for that recipient, such as accepted, delivered, opened, clicked, or bounced.</p>
+
+<hr />
+
+<h2 id="limits">Limits</h2>
+
+<ul>
+  <li><strong>Recipients:</strong> transactional email and SMS accept 1 to 10 recipients per request. For larger or automated sends, use a campaign or the <a href="https://newsleopard.com/api/v1/">Newsleopard API</a>.</li>
+  <li><strong>SMS length:</strong> up to 268 characters after variables are filled in. For Taiwan, only mobile numbers are accepted.</li>
+  <li><strong>Links in SMS:</strong> in Taiwan, the domain must be approved in advance. Contact support before you send.</li>
+  <li><strong>Attachments:</strong> not supported in transactional email. Link to the file instead.</li>
+  <li><strong>Delivery events:</strong> each query covers up to 30 days and returns up to 50 events.</li>
+  <li><strong>Sensitive content:</strong> do not use this connector to send or store passwords, one-time verification codes, payment card numbers, government ID numbers, or health information. Send verification codes from your own system through the API.</li>
+  <li><strong>Contacts:</strong> the connector cannot import, edit, or delete individual contacts. Use the <a href="https://app.newsleopard.com">Newsleopard dashboard</a>.</li>
+</ul>
+
+<hr />
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<h3 id="add-custom-connector-is-missing">“Add custom connector” is missing</h3>
+
+<p>On Team and Enterprise plans, an Owner must add the connector first in <strong>Organization settings</strong> → <strong>Connectors</strong>. On the Free plan, you may have reached the limit of one custom connector.</p>
+
+<h3 id="sign-in-fails-or-requests-return-401">Sign-in fails, or requests return 401</h3>
+
+<ol>
+  <li>Check that the URL is exactly <code class="language-plaintext highlighter-rouge">https://mcp.newsleopard.com/mcp</code>. If an older configuration still has an <code class="language-plaintext highlighter-rouge">/sse</code> address or an <code class="language-plaintext highlighter-rouge">x-api-key</code> header, replace the address and remove the header.</li>
+  <li>In <strong>Customize</strong> → <strong>Connectors</strong>, disconnect <strong>Newsleopard</strong> and click <strong>Connect</strong> again.</li>
+  <li>Finish the sign-in in the same browser window that opened, and click <strong>Allow</strong>.</li>
+  <li>If you see “Unknown client”, remove the connector and add it again.</li>
+</ol>
+
+<h3 id="claude-does-not-use-newsleopard-tools">Claude does not use Newsleopard tools</h3>
+
+<p>Check that <strong>Newsleopard</strong> is turned on under <strong>+</strong> → <strong>Connectors</strong> in that chat, then mention Newsleopard in your request.</p>
+
+<h3 id="you-approved-a-send-but-nothing-was-sent">You approved a send, but nothing was sent</h3>
+
+<p>Approving on the web page does not send by itself.</p>
+
+<ul>
+  <li><strong>Campaign:</strong> go back to the campaign form and choose <strong>2. Web Confirmation Completed — Send Now</strong>. Telling Claude that you approved it does not send a campaign.</li>
+  <li><strong>Transactional email, SMS, or automation workflow:</strong> go back to the chat and tell Claude that you approved it.</li>
+</ul>
+
+<p>If more than 15 minutes have passed since the preview was created, start again to get a new confirmation link.</p>
+
+<h3 id="the-result-says-delivery-is-uncertain">The result says delivery is uncertain</h3>
+
+<p>The connection timed out before the result was known, so the message may already have been sent. Sending again can deliver it twice and use credits twice.</p>
+
+<ol>
+  <li>Check the campaign or the delivery events in Newsleopard.</li>
+  <li>If there are no events, or you cannot match them to this request, do not send again. Missing events do not prove that nothing was sent.</li>
+  <li>Never resend to all recipients. Send again only to a recipient whose bounce event belongs to this message. Accepted and retry events are not final, so the message can still arrive. Sending again needs a new preview and approval.</li>
+</ol>
+
+<p>If you cannot tell what happened, contact <a href="#support">support</a>.</p>
+
+<h3 id="transactional-email-or-sms-is-not-available">Transactional email or SMS is not available</h3>
+
+<p>SureNotify must be active on the account with available credits, and transactional email needs a verified sending domain. An active email marketing plan alone is not enough. Contact <a href="#support">support</a> if you are unsure which products your account has.</p>
+
+<h3 id="no-verified-senders">No verified senders</h3>
+
+<p>Add and verify a sender address or domain in the <a href="https://app.newsleopard.com">Newsleopard dashboard</a>, then ask again.</p>
+
+<hr />
+
+<h2 id="data-and-privacy">Data and privacy</h2>
+
+<ul>
+  <li>The server reads and changes data only in the Newsleopard account you signed in with.</li>
+  <li>Requests use HTTPS.</li>
+  <li>To disconnect, remove or disconnect <strong>Newsleopard</strong> in your client’s connector settings.</li>
+  <li>See the <a href="https://mcp.newsleopard.com/legal/privacy-policy">Privacy Policy</a> for what is collected, how it is used, and how long it is kept, and the <a href="https://mcp.newsleopard.com/legal/terms-of-use">Terms of Use</a>.</li>
+</ul>
+
+<hr />
+
+<h2 id="support">Support</h2>
+
+<ul>
+  <li><strong>Email:</strong> <a href="mailto:service@newsleopard.tw">service@newsleopard.tw</a></li>
+  <li><strong>Contact page and hours:</strong> <a href="https://www.newsleopard.com/en/contact/">https://www.newsleopard.com/en/contact/</a></li>
+  <li><strong>Help center (Traditional Chinese):</strong> <a href="https://newsleopard.gitbook.io/help-center">https://newsleopard.gitbook.io/help-center</a></li>
+  <li><strong>Website:</strong> <a href="https://www.newsleopard.com/en/">https://www.newsleopard.com/en/</a></li>
+</ul>
+
+<p>When you report a problem, include the client you use, the time it happened, and the error text. Do not send passwords or access tokens.</p>
+
+
+      </section>
+      <footer>
+        
+        <p>This project is maintained by <a href="https://github.com/Newsleopard">Newsleopard</a></p>
+        
+        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
+      </footer>
+    </div>
+    <script src="/claude-mcp-docs/assets/js/scale.fix.js"></script>
+  </body>
+</html>
