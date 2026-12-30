@@ -134,11 +134,11 @@ The tools Claude calls can differ slightly from the ones listed here, depending 
 
 ### 2. Draft an email campaign without sending it
 
-**You ask:** "Draft a spring sale newsletter for my VIP list. Don't send it yet."
+**You ask:** "Draft a spring sale newsletter. I'll choose the list in the form. Don't send it yet."
 
-**What Claude does:** Calls `get_verified_senders` to find sender addresses you can use and `get_lists` to find the list, writes the email, then calls `draft_campaign`.
+**What Claude does:** Calls `get_verified_senders` to find sender addresses you can use, writes the email, then calls `draft_campaign`.
 
-**You see:** A draft saved in your Newsleopard account and, in clients that support interactive tools, a form with the email preview, subject, sender, and lists. You can edit it, choose **Save as Draft**, or start the approval steps in [How sending works](#how-sending-works). To change the content, ask Claude, for example, "Change the button color to dark green." In clients that do not show the form, continue from the draft in the [Newsleopard dashboard](https://app.newsleopard.com).
+**You see:** A draft saved in your Newsleopard account with no list selected and, in clients that support interactive tools, a form with the email preview, subject, sender, and lists. Select a list in the form, then choose **Save as Draft** to keep it in the draft, or start the approval steps in [How sending works](#how-sending-works). To change the content, ask Claude, for example, "Change the button color to dark green." This clears the list saved in the draft, so select it again afterward. In clients that do not show the form, open the draft in the [Newsleopard dashboard](https://app.newsleopard.com).
 
 ### 3. Send a shipping notice by SMS
 
@@ -189,7 +189,12 @@ Check that **Newsleopard** is turned on under **+** → **Connectors** in that c
 
 ### You approved a send, but nothing was sent
 
-Approving on the web page does not send by itself. Go back to the chat and tell Claude that you approved it, or click the send button in the campaign form. If more than 15 minutes have passed since the preview was created, start again to get a new confirmation link.
+Approving on the web page does not send by itself.
+
+- **Campaign:** go back to the campaign form and choose **Web Confirmation Completed — Send Now**. Telling Claude that you approved it does not send a campaign.
+- **Transactional email, SMS, or automation workflow:** go back to the chat and tell Claude that you approved it.
+
+If more than 15 minutes have passed since the preview was created, start again to get a new confirmation link.
 
 ### The result says delivery is uncertain
 
@@ -197,7 +202,7 @@ The connection timed out before the result was known, so the message may already
 
 1. Check the campaign or the delivery events in Newsleopard.
 2. If there are no events, or you cannot match them to this request, do not send again. Missing events do not prove that nothing was sent.
-3. Never resend to all recipients. Send again only to a recipient for whom the events show that this message was not delivered. This needs a new preview and approval.
+3. Never resend to all recipients. Send again only to a recipient whose bounce event belongs to this message. Accepted and retry events are not final, so the message can still arrive. Sending again needs a new preview and approval.
 
 If you cannot tell what happened, contact [support](#support).
 
