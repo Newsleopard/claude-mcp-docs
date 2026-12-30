@@ -23,10 +23,10 @@ Newsleopard (電子豹) is an email marketing and SMS platform based in Taiwan. 
 | Area | Read | Create or change |
 |---|---|---|
 | Campaign results | Open, click, bounce, and unsubscribe figures; per-link clicks; side-by-side comparison of 2 to 5 campaigns; GA4 e-commerce data when tracking is enabled | Export per-recipient CSV files |
-| Campaigns | Find campaigns; check sending status; read campaign content; run pre-send checks | Draft a campaign; edit draft content; pause a campaign that is sending |
+| Campaigns | Find campaigns; check sending status; read campaign content; run pre-send checks | Draft a campaign; edit draft content; pause a scheduled campaign before it starts sending |
 | Contact lists | Subscriber counts and open rates per list | Create an empty list |
 | Templates | Newsleopard's template gallery and your own templates | Save content as a template |
-| Automation | – | Start or stop an automation workflow you already built in Newsleopard (you provide its ID) |
+| Automation | – | Stop an automation workflow, or restart one that was stopped. You provide its ID, which is the part after `/automations/` in the workflow's address in the dashboard. Publish a draft workflow in the dashboard |
 | Transactional email and SMS (SureNotify) | Delivery events; dedicated SMS numbers; webhook settings | Send to 1 to 10 recipients per request |
 | Account | Email and SMS credits; verified senders; suggested send time | – |
 
@@ -41,8 +41,8 @@ Reading data never sends anything. Actions that deliver messages need your appro
 | Draft a campaign | The draft is saved to your Newsleopard account. Nothing is sent. |
 | Send a campaign | You review the form, choose **Create & Send**, open the confirmation page, sign in, and approve. Then you confirm once more in the form. |
 | Send transactional email or SMS | Claude shows a preview and a confirmation link. After you approve on that page, Claude makes a second request to send. |
-| Start an automation workflow | You approve on the confirmation page first. Once started, the workflow sends to contacts who meet its trigger conditions. |
-| Pause a campaign or stop a workflow | Takes effect without the confirmation page. |
+| Restart a stopped automation workflow | You approve on the confirmation page first. Once restarted, the workflow sends to contacts who meet its trigger conditions. |
+| Pause a scheduled campaign or stop a workflow | Takes effect without the confirmation page. Pausing cancels the scheduled send. To send the campaign later, edit and schedule it again. |
 
 The confirmation page is on `auth.newsleopard.com`. Sign in with the same Newsleopard account that you connected. Approve and send within 15 minutes after the preview is created. Each approval works for one send. If the content changes after you approve, you need to approve again.
 
@@ -191,7 +191,7 @@ Check that **Newsleopard** is turned on under **+** → **Connectors** in that c
 
 Approving on the web page does not send by itself.
 
-- **Campaign:** go back to the campaign form and choose **Web Confirmation Completed — Send Now**. Telling Claude that you approved it does not send a campaign.
+- **Campaign:** go back to the campaign form and choose **2. Web Confirmation Completed — Send Now**. Telling Claude that you approved it does not send a campaign.
 - **Transactional email, SMS, or automation workflow:** go back to the chat and tell Claude that you approved it.
 
 If more than 15 minutes have passed since the preview was created, start again to get a new confirmation link.
