@@ -44,7 +44,7 @@ Reading data never sends anything. Actions that deliver messages need your appro
 | Start an automation workflow | You approve on the confirmation page first. Once started, the workflow sends to contacts who meet its trigger conditions. |
 | Pause a campaign or stop a workflow | Takes effect without the confirmation page. |
 
-The confirmation page is on `auth.newsleopard.com`. Sign in with the same Newsleopard account that you connected. An approval is valid for 15 minutes and for one send. If the content changes after you approve, you need to approve again.
+The confirmation page is on `auth.newsleopard.com`. Sign in with the same Newsleopard account that you connected. Approve and send within 15 minutes after the preview is created. Each approval works for one send. If the content changes after you approve, you need to approve again.
 
 ---
 
@@ -189,11 +189,17 @@ Check that **Newsleopard** is turned on under **+** → **Connectors** in that c
 
 ### You approved a send, but nothing was sent
 
-Approving on the web page does not send by itself. Go back to the chat and tell Claude that you approved it, or click the send button in the campaign form. If more than 15 minutes have passed, start again to get a new confirmation link.
+Approving on the web page does not send by itself. Go back to the chat and tell Claude that you approved it, or click the send button in the campaign form. If more than 15 minutes have passed since the preview was created, start again to get a new confirmation link.
 
 ### The result says delivery is uncertain
 
-The connection timed out before the result was known. Check the campaign or delivery events in Newsleopard before you try again, so that nobody receives the message twice.
+The connection timed out before the result was known, so the message may already have been sent. Sending again can deliver it twice and use credits twice.
+
+1. Check the campaign or the delivery events in Newsleopard.
+2. If there are no events, or you cannot match them to this request, do not send again. Missing events do not prove that nothing was sent.
+3. Never resend to all recipients. Send again only to a recipient for whom the events show that this message was not delivered. This needs a new preview and approval.
+
+If you cannot tell what happened, contact [support](#support).
 
 ### Transactional email or SMS is not available
 
